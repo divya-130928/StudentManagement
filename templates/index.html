@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 750px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 7px;
+            width: 90%;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        td, th {
+            border: 1px solid black;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Information Management System</h2>
+
+    <h3>Add Student</h3>
+
+    <form action="/add" method="POST">
+
+        <input name="regno"
+               placeholder="Register Number" required>
+
+        <input name="name"
+               placeholder="Student Name" required>
+
+        <input name="department"
+               placeholder="Department" required>
+
+        <input name="email" type="email"
+               placeholder="Email" required>
+
+        <button type="submit">Add Student</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Search Student</h3>
+
+    <form action="/search" method="POST">
+
+        <input name="regno"
+               placeholder="Enter Register Number" required>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    {% if message %}
+        <h4>{{ message }}</h4>
+    {% endif %}
+
+    <h3>Registered Students</h3>
+
+    <table>
+
+        <tr>
+            <th>Register No</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+
+        {% for s in students %}
+
+        <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+
+            <td>
+                <a href="/delete/{{ s[0] }}"
+                   onclick="return confirm('Delete this student?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">View All Students</a>
+
+</div>
+
+</body>
+</html>
